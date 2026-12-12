@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="KİTAP DÜNYASI - Ücretsiz dijital kitaplık. Binlerce kitap keşfet, oku ve kitaplığını oluştur.">
+
+  <title>KİTAP DÜNYASI | Dijital Kütüphane</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">
+      <span>📚</span> KİTAP <b>DÜNYASI</b>
+    </a>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <nav class="nav" id="navigation">
+      <a href="#home">Ana Sayfa</a>
+      <a href="#categories">Kategoriler</a>
+      <a href="#books">Kitaplar</a>
+      <a href="#library">Kitaplığım</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="themeBtn" aria-label="Tema değiştir">☀</button>
+      <select id="languageSelect" aria-label="Dil seç">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">DİJİTAL KÜTÜPHANENE HOŞ GELDİN</span>
+        <h1>Her kitapta<br><span>yeni bir dünya.</span></h1>
+        <p>Binlerce kitabı keşfet. Sevdiğin kitapları oku, kaydet ve kaldığın yerden devam et.</p>
+
+        <div class="hero-search">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Kitap, yazar veya kategori ara..."
+          >
+          <button id="searchBtn">ARA</button>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>∞</strong><span>Keşfedilecek kitap</span></div>
+          <div><strong>ÜCRETSİZ</strong><span>Açık erişimli kitaplar</span></div>
+          <div><strong>7/24</strong><span>Kitaplığın yanında</span></div>
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="book-decoration">📖</div>
+        <span>OKU · KEŞFET · HAYAL ET</span>
+      </div>
+    </section>
+
+    <section class="categories section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">KEŞFET</span>
+          <h2>Kitap Kategorileri</h2>
+        </div>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="fiction">📖<span>Roman</span></button>
+        <button class="category-card" data-category="poetry">✒️<span>Şiir</span></button>
+        <button class="category-card" data-category="horror">👻<span>Korku</span></button>
+        <button class="category-card" data-category="romance">❤️<span>Aşk</span></button>
+        <button class="category-card" data-category="mystery">🔎<span>Polisiye</span></button>
+        <button class="category-card" data-category="fantasy">🐉<span>Fantastik</span></button>
+        <button class="category-card" data-category="history">🏛️<span>Tarih</span></button>
+        <button class="category-card" data-category="science">🚀<span>Bilim Kurgu</span></button>
+        <button class="category-card" data-category="adventure">🗺️<span>Macera</span></button>
+        <button class="category-card" data-category="biography">👤<span>Biyografi</span></button>
+        <button class="category-card" data-category="psychology">🧠<span>Psikoloji</span></button>
+        <button class="category-card" data-category="children">🧸<span>Çocuk</span></button>
+      </div>
+    </section>
+
+    <section class="books-section section" id="books">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">KÜTÜPHANE</span>
+          <h2>Kitapları Keşfet</h2>
+        </div>
+
+        <select id="sortSelect">
+          <option value="relevance">Önerilen</option>
+          <option value="newest">En yeni</option>
+          <option value="title">İsme göre</option>
+        </select>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="tr">Türkçe</button>
+        <button class="filter-btn" data-filter="en">İngilizce</button>
+        <button class="filter-btn" data-filter="pt">Portekizce</button>
+        <button class="filter-btn" data-filter="de">Almanca</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <div class="loading">Kitaplık hazırlanıyor...</div>
+      </div>
+
+      <button class="load-more" id="loadMoreBtn">
+        Daha Fazla Kitap Göster
+      </button>
+    </section>
+
+    <section class="continue-section section" id="continueSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">KALDIĞIN YERDEN</span>
+          <h2>Okumaya Devam Et</h2>
+        </div>
+      </div>
+      <div id="continueReading">
+        <p>Henüz okumaya başladığın bir kitap yok.</p>
+      </div>
+    </section>
+
+    <section class="library-section section" id="library">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SANA ÖZEL</span>
+          <h2>Kitaplığım ❤️</h2>
+        </div>
+      </div>
+
+      <div id="savedBooks">
+        <p>Henüz kaydettiğin kitap yok.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="logo">📚 KİTAP <b>DÜNYASI</b></div>
+    <p>Her sayfada yeni bir hayat, her kitapta yeni bir dünya.</p>
+    <p>© 2026 KİTAP DÜNYASI</p>
+  </footer>
+
+  <div class="reader-modal" id="readerModal" aria-hidden="true">
+    <div class="reader-header">
+      <button id="closeReader">✕ Kapat</button>
+      <span id="readerTitle">Kitap Okuyucu</span>
+      <div>
+        <button id="fontDecrease">A−</button>
+        <button id="fontIncrease">A+</button>
+      </div>
+    </div>
+
+    <div class="reader-tools">
+      <button id="bookmarkBtn">🔖 Yer imi koy</button>
+      <button id="translateBtn">🌍 Çevir</button>
+      <select id="translateLanguage">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+
+    <div class="reader-content" id="readerContent">
+      Kitap yükleniyor...
+    </div>
+
+    <div class="reader-footer">
+      <span id="readingProgress">Okuma ilerlemesi: %0</span>
+      <button id="nextPageBtn">Devam Et →</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
