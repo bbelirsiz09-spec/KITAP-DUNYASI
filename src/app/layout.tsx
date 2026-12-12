@@ -1,17 +1,21 @@
 
 import type { Metadata, Viewport } from "next";
+import PWARegister from "./components/PWARegister";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "KİTAP DÜNYASI | Sınırsız Edebiyat",
-  description:
-    "Kitapları keşfet, oku, favorilerine ekle ve kaldığın yerden devam et.",
+  description: "Kitapları keşfet, oku, çevir ve kişisel kitaplığını oluştur.",
   applicationName: "KİTAP DÜNYASI",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     title: "Kitap Dünyası",
     statusBarStyle: "black-translucent"
+  },
+  robots: {
+    index: true,
+    follow: true
   }
 };
 
@@ -28,7 +32,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+        <PWARegister />
+        {children}
+      </body>
     </html>
   );
 }
